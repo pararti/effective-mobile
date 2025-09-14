@@ -83,19 +83,19 @@ func accessLog(logger *slog.Logger) func(next http.Handler) http.Handler {
 }
 
 type createReq struct {
-	ServiceID   *string `json:"service_id,omitempty"`
-	ServiceName *string `json:"service_name,omitempty"`
-	Price       int     `json:"price"`
-	UserID      string  `json:"user_id"`
-	StartDate   string  `json:"start_date"`
-	EndDate     *string `json:"end_date,omitempty"`
+	ServiceID   *string `json:"service_id,omitempty" example:"f8773cec-fe26-4698-b3bf-c9b84e306e42"`
+	ServiceName *string `json:"service_name,omitempty" example:""`
+	Price       int     `json:"price" example:"400"`
+	UserID      string  `json:"user_id" example:"42773cec-4226-4698-42bf-c9b84e306e42"`
+	StartDate   string  `json:"start_date" example:"09-2025"`
+	EndDate     *string `json:"end_date,omitempty" example:"10-2025"`
 }
 
 // @Summary Создать подписку
 // @Tags subscriptions
 // @Accept json
 // @Produce json
-// @Param body body createReq true "Параметры"
+// @Param body body createReq true "Параметры (start_date поддерживает форматы: MM-YYYY, YYYY-MM-DD, DD-MM-YYYY, YYYY/MM/DD, DD/MM/YYYY, MM/DD/YYYY, MM/YYYY)"
 // @Success 201 {object} models.Subscription
 // @Failure 400 {object} map[string]string
 // @Router /subscriptions/ [post]
@@ -195,7 +195,7 @@ type updateReq = createReq
 // @Accept json
 // @Produce json
 // @Param id path string true "UUID"
-// @Param body body updateReq true "Параметры"
+// @Param body body updateReq true "Параметры (start_date поддерживает форматы: MM-YYYY, YYYY-MM-DD, DD-MM-YYYY, YYYY/MM/DD, DD/MM/YYYY, MM/DD/YYYY, MM/YYYY)"
 // @Success 200 {object} models.Subscription
 // @Failure 400 {object} map[string]string
 // @Router /subscriptions/{id}/ [put]
@@ -323,10 +323,10 @@ func listSubs(svc *service.Service) http.HandlerFunc {
 // @Summary Суммарная стоимость за период
 // @Tags subscriptions
 // @Produce json
-// @Param from query string true "MM-YYYY"
-// @Param to query string true "MM-YYYY"
-// @Param user_id query string false "UUID"
-// @Param service_name query string false "ILIKE"
+// @Param from query string true "Дата начала периода (форматы: MM-YYYY, YYYY-MM-DD, DD-MM-YYYY, YYYY/MM/DD, DD/MM/YYYY, MM/DD/YYYY)"
+// @Param to query string true "Дата окончания периода (форматы: MM-YYYY, YYYY-MM-DD, DD-MM-YYYY, YYYY/MM/DD, DD/MM/YYYY, MM/DD/YYYY)"
+// @Param user_id query string false "UUID пользователя для фильтрации"
+// @Param service_name query string false "Название сервиса для фильтрации (ILIKE)"
 // @Success 200 {object} map[string]int64
 // @Router /subscriptions/total [get]
 func totalCost(svc *service.Service) http.HandlerFunc {

@@ -263,7 +263,7 @@
                 "summary": "Создать подписку",
                 "parameters": [
                     {
-                        "description": "Параметры",
+                        "description": "Параметры (start_date поддерживает форматы: MM-YYYY, YYYY-MM-DD, DD-MM-YYYY, YYYY/MM/DD, DD/MM/YYYY, MM/DD/YYYY, MM/YYYY)",
                         "name": "body",
                         "in": "body",
                         "required": true,
@@ -303,27 +303,27 @@
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "MM-YYYY",
+                        "description": "Дата начала периода (форматы: MM-YYYY, YYYY-MM-DD, DD-MM-YYYY, YYYY/MM/DD, DD/MM/YYYY, MM/DD/YYYY)",
                         "name": "from",
                         "in": "query",
                         "required": true
                     },
                     {
                         "type": "string",
-                        "description": "MM-YYYY",
+                        "description": "Дата окончания периода (форматы: MM-YYYY, YYYY-MM-DD, DD-MM-YYYY, YYYY/MM/DD, DD/MM/YYYY, MM/DD/YYYY)",
                         "name": "to",
                         "in": "query",
                         "required": true
                     },
                     {
                         "type": "string",
-                        "description": "UUID",
+                        "description": "UUID пользователя для фильтрации",
                         "name": "user_id",
                         "in": "query"
                     },
                     {
                         "type": "string",
-                        "description": "ILIKE",
+                        "description": "Название сервиса для фильтрации (ILIKE)",
                         "name": "service_name",
                         "in": "query"
                     }
@@ -398,7 +398,7 @@
                         "required": true
                     },
                     {
-                        "description": "Параметры",
+                        "description": "Параметры (start_date поддерживает форматы: MM-YYYY, YYYY-MM-DD, DD-MM-YYYY, YYYY/MM/DD, DD/MM/YYYY, MM/DD/YYYY, MM/YYYY)",
                         "name": "body",
                         "in": "body",
                         "required": true,
@@ -461,22 +461,28 @@
             "type": "object",
             "properties": {
                 "end_date": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "10-2025"
                 },
                 "price": {
-                    "type": "integer"
+                    "type": "integer",
+                    "example": 400
                 },
                 "service_id": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "f8773cec-fe26-4698-b3bf-c9b84e306e42"
                 },
                 "service_name": {
-                    "type": "string"
+                    "type": "string",
+                    "example": ""
                 },
                 "start_date": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "09-2025"
                 },
                 "user_id": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "42773cec-4226-4698-42bf-c9b84e306e42"
                 }
             }
         },
@@ -492,22 +498,28 @@
             "type": "object",
             "properties": {
                 "end_date": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "10-2025"
                 },
                 "price": {
-                    "type": "integer"
+                    "type": "integer",
+                    "example": 400
                 },
                 "service_id": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "f8773cec-fe26-4698-b3bf-c9b84e306e42"
                 },
                 "service_name": {
-                    "type": "string"
+                    "type": "string",
+                    "example": ""
                 },
                 "start_date": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "09-2025"
                 },
                 "user_id": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "42773cec-4226-4698-42bf-c9b84e306e42"
                 }
             }
         },

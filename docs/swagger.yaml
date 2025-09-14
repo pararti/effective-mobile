@@ -3,16 +3,22 @@ definitions:
   http.createReq:
     properties:
       end_date:
+        example: 10-2025
         type: string
       price:
+        example: 400
         type: integer
       service_id:
+        example: f8773cec-fe26-4698-b3bf-c9b84e306e42
         type: string
       service_name:
+        example: ""
         type: string
       start_date:
+        example: 09-2025
         type: string
       user_id:
+        example: 42773cec-4226-4698-42bf-c9b84e306e42
         type: string
     type: object
   http.serviceCreateReq:
@@ -23,16 +29,22 @@ definitions:
   http.updateReq:
     properties:
       end_date:
+        example: 10-2025
         type: string
       price:
+        example: 400
         type: integer
       service_id:
+        example: f8773cec-fe26-4698-b3bf-c9b84e306e42
         type: string
       service_name:
+        example: ""
         type: string
       start_date:
+        example: 09-2025
         type: string
       user_id:
+        example: 42773cec-4226-4698-42bf-c9b84e306e42
         type: string
     type: object
   models.Service:
@@ -235,7 +247,8 @@ paths:
       consumes:
       - application/json
       parameters:
-      - description: Параметры
+      - description: 'Параметры (start_date поддерживает форматы: MM-YYYY, YYYY-MM-DD,
+          DD-MM-YYYY, YYYY/MM/DD, DD/MM/YYYY, MM/DD/YYYY, MM/YYYY)'
         in: body
         name: body
         required: true
@@ -309,7 +322,8 @@ paths:
         name: id
         required: true
         type: string
-      - description: Параметры
+      - description: 'Параметры (start_date поддерживает форматы: MM-YYYY, YYYY-MM-DD,
+          DD-MM-YYYY, YYYY/MM/DD, DD/MM/YYYY, MM/DD/YYYY, MM/YYYY)'
         in: body
         name: body
         required: true
@@ -334,21 +348,23 @@ paths:
   /subscriptions/total:
     get:
       parameters:
-      - description: MM-YYYY
+      - description: 'Дата начала периода (форматы: MM-YYYY, YYYY-MM-DD, DD-MM-YYYY,
+          YYYY/MM/DD, DD/MM/YYYY, MM/DD/YYYY)'
         in: query
         name: from
         required: true
         type: string
-      - description: MM-YYYY
+      - description: 'Дата окончания периода (форматы: MM-YYYY, YYYY-MM-DD, DD-MM-YYYY,
+          YYYY/MM/DD, DD/MM/YYYY, MM/DD/YYYY)'
         in: query
         name: to
         required: true
         type: string
-      - description: UUID
+      - description: UUID пользователя для фильтрации
         in: query
         name: user_id
         type: string
-      - description: ILIKE
+      - description: Название сервиса для фильтрации (ILIKE)
         in: query
         name: service_name
         type: string
